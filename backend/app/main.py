@@ -3,12 +3,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.api.auth import router as auth_router
+from app.api.commerce import router as commerce_router
 from app.config import settings
 from app.database import get_db
 
-app = FastAPI(title="Twiggy Commerce, MCP & Genie API", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=[settings.FRONTEND_URL, "http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*", "Authorization", "Content-Type", "Mcp-Session-Id"], expose_headers=["Mcp-Session-Id"])
+app = FastAPI(title="Twiggy Commerce, MCP & Genie API", version="0.2.0")
+app.add_middleware(CORSMiddleware, allow_origins=[settings.FRONTEND_URL, "http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"], expose_headers=["Mcp-Session-Id"])
 app.include_router(auth_router)
+app.include_router(commerce_router)
 
 @app.get("/api/health")
 def health_check(db: Session = Depends(get_db)):
