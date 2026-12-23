@@ -1,14 +1,7 @@
 ﻿import json
-import pytest
 from fastapi.testclient import TestClient
-from app.main import app
 
 MCP_HEADERS = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
-
-@pytest.fixture(scope="module")
-def mcp_client():
-    with TestClient(app) as client:
-        yield client
 
 def parse_mcp_payload(response) -> dict:
     if "application/json" in response.headers.get("content-type", ""):
