@@ -1,24 +1,13 @@
 # Twiggy AI ? Commerce API, Remote MCP Server & Genie Ordering Agent
 
-## Live Deployment
-
-| Service | URL |
-| :--- | :--- |
-| **Frontend (Vercel)** | https://twiggy-ai-food-ordering-agent.vercel.app |
-| **Backend API (Render)** | https://twiggy-ai-backend.onrender.com |
-| **API Docs (Swagger)** | https://twiggy-ai-backend.onrender.com/docs |
-
-> **Note:** The backend runs on Render's free tier and spins down after 15 minutes of inactivity?the first request after idle may take ~50 seconds to wake up.
-
-
 Twiggy is a full-stack AI food-ordering platform built for **India AI Open (Round 2)**:
 - **Twiggy Commerce API** (`FastAPI` + `Neon PostgreSQL`): Auth, user profiles, 120 restaurants, 3,000 dishes, Haversine ETA, DB-backed carts, atomic checkout, and a live order simulator.
 - **Remote Streamable HTTP MCP Server** (`/mcp`): Per-user Bearer authentication exposing all 8 required tools (`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`).
 - **Genie Web App** (`React + Vite + Tailwind CSS`): Streaming SSE chat over the same `/mcp` tools, collapsible tool traces, live DB-synced cart, real-time SSE order tracker, Hinglish support, and Web Speech voice ordering.
 
 ## Live URLs
-- **Genie Web App (Vercel):** `https://<your-vercel-app>.vercel.app`
-- **Backend API & MCP Endpoint (Render):** `https://<your-render-service>.onrender.com` (MCP at `/mcp`, Health at `/api/health`)
+- **Genie Web App (Vercel):** `https://twiggy-ai-food-ordering-agent.vercel.app`
+- **Backend API & MCP Endpoint (Render):** `https://twiggy-ai-backend.onrender.com` (MCP at `/mcp`, Health at `/api/health`)
 
 ## Local Setup
 
@@ -85,7 +74,7 @@ Returns `{"token": "..."}`. Use `Authorization: Bearer <token>` on `/mcp`.
   "mcpServers": {
     "twiggy": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://<your-render-service>[.onrender.com/mcp](https://.onrender.com/mcp)", "--header", "Authorization: Bearer <token>"]
+      "args": ["-y", "mcp-remote", "https://twiggy-ai-backend.onrender.com/mcp", "--header", "Authorization: Bearer <token>"]
     }
   }
 }
