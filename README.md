@@ -104,3 +104,8 @@ Evaluated with an independent PostgreSQL violation checker (`evaluations/metrics
 ## Known Limitations & Trust Boundaries
 - **External MCP Clients (`acknowledge_high_value`):** Inside Genie, a server-side two-turn state machine enforces two explicit human `"yes"` replies for orders `> ?2,000`. External MCP clients (Claude Desktop, eval harnesses) pass `acknowledge_high_value: true` programmatically as a protocol acknowledgement and are responsible for obtaining human consent first.
 - **Free-Tier Cold Starts:** Neon Postgres scales to zero after 5 min idle (mitigated via `pool_pre_ping=True`, `pool_recycle=180`, and TCP keepalives).
+
+## AI Usage Log
+- **AI Tools Used:** Gemini (design discussions, boilerplate generation, debugging, and documentation) plus Gemini / Groq LLMs for the live Genie ordering agent.
+- **Assisted Areas:** Generating FastAPI/React/Vite UI scaffolding, initial MCP tool wrappers, pytest setup boilerplate, and resolving Render/Vercel deployment configuration issues (UTF-8 BOM, CORS origins, and Windows-only dependency markers).
+- **Direct Engineering & Verification:** Designed and verified the deterministic Python guardrails (diet, allergen, budget, and open-hours enforcement), the server-side checkout confirmation state machine, and the independent PostgreSQL evaluation checker; debugged the Turn-2 `preview_order` re-trigger failure that raised automated evaluation accuracy from **64.0% (16/25)** to **96.0% (24/25)** with **0 safety violations**.
