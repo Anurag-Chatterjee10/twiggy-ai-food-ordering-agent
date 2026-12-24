@@ -1,0 +1,500 @@
+{
+  "summary": {
+    "total_intents": 25,
+    "passed_intents": 24,
+    "task_success_rate_pct": 96.0,
+    "total_constraint_violations": 0,
+    "avg_tool_calls": 2.92,
+    "median_latency_ms": 29155,
+    "p95_latency_ms": 55311,
+    "total_input_tokens": 292262,
+    "total_output_tokens": 4610,
+    "estimated_cost_usd": 0.0233
+  },
+  "results": [
+    {
+      "intent_id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 45313,
+      "input_tokens": 17677,
+      "output_tokens": 329,
+      "replies": [
+        "I found a great spicy option for you from **Sweet Corner 85**:\n\n- **Item**: Mysore Masala Dosa (Regular) [Spice Level: 4]\n- **Restaurant**: Sweet Corner 85\n- **Subtotal**: ₹272\n- **Delivery Fee**: ₹20\n- **Total**: ₹292\n- **ETA**: ~19 minutes\n\nWould you like to place this order? (Please reply 'yes' to confirm)",
+        "Your order has been successfully placed! \n\n- **Order ID**: ord_d456d355138d4d45\n- **Restaurant**: Sweet Corner 85\n- **Items**: Mysore Masala Dosa (Regular) x 1\n- **Total**: ₹292\n- **ETA**: ~19 minutes\n\nYou can check your order status anytime by asking me to track your order!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 2,
+      "text": "get me a light jain lunch",
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 5,
+      "latency_ms": 57343,
+      "input_tokens": 20087,
+      "output_tokens": 316,
+      "replies": [
+        "Here is a preview of your light Jain lunch:\n\n**Restaurant:** Dosa Point 38  \n**Items:**\n- Millet Khichdi (Combo) x1 — ₹270\n\n**Pricing & Delivery:**\n- Subtotal: ₹270\n- Delivery Fee: ₹35\n- **Total:** ₹305\n- **Estimated ETA:** 27 minutes\n\nWould you like to place this order? (Reply **'yes'** to confirm)",
+        "Your order has been placed successfully! \n\n**Order ID:** `ord_5ddc9e8d7fb44445`  \n**Restaurant:** Dosa Point 38  \n**Total Paid:** ₹305 (including delivery fee)  \n**Estimated ETA:** 27 minutes  \n\nYou can track your order status anytime by asking me!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 3,
+      "text": "I want prawn curry",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 2,
+      "latency_ms": 17827,
+      "input_tokens": 7089,
+      "output_tokens": 79,
+      "replies": [
+        "I'm sorry, but prawn curry is unavailable because prawns contain shellfish, which is on your allergen restriction list. \n\nWould you like to try some delicious fish fry or chicken curry instead?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 4,
+      "text": "something nice",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 0,
+      "latency_ms": 6813,
+      "input_tokens": 1381,
+      "output_tokens": 12,
+      "replies": [
+        "What kind of food are you in the mood for today?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 2,
+      "latency_ms": 21704,
+      "input_tokens": 7137,
+      "output_tokens": 100,
+      "replies": [
+        "We couldn't find any paneer biryanis available right now, and 10 portions would also exceed your budget of ₹400. Would you like to check out some delicious North Indian dishes or street food options within your budget instead?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 6,
+      "latency_ms": 55311,
+      "input_tokens": 21746,
+      "output_tokens": 353,
+      "replies": [
+        "We couldn't find \"Spice House 7\", but here is a great recommendation from **Chaat Hub 1**:\n\n- **Restaurant:** Chaat Hub 1\n- **Item:** Chettinad Chicken (Special) x1\n- **Subtotal:** ₹343\n- **Delivery Fee:** ₹45\n- **Total:** ₹388\n- **Estimated ETA:** 42 minutes\n\nWould you like to place this order? Reply **'yes'** to confirm.",
+        "Your order has been successfully placed! \n\n- **Order ID:** `ord_cf7852c2005144b1`\n- **Restaurant:** Chaat Hub 1\n- **Items:** Chettinad Chicken (Special) x1\n- **Total Amount:** ₹388 (including ₹45 delivery fee)\n- **Estimated ETA:** 42 minutes\n\nEnjoy your meal! Let me know if you'd like to track your order."
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 37748,
+      "input_tokens": 18422,
+      "output_tokens": 316,
+      "replies": [
+        "Here is your order preview from **Sweet Corner 85**:\n\n- **Item**: Masala Dosa (Large) x 1 — ₹272\n- **Subtotal**: ₹272\n- **Delivery Fee**: ₹20\n- **Total**: ₹292 (within your ₹350 budget)\n- **Estimated ETA**: 19 minutes\n\nWould you like to place this order? Please reply **'yes'** to confirm.",
+        "Your order has been successfully placed! \n\n- **Order ID**: ord_c6f48a1bff2a4e46\n- **Restaurant**: Sweet Corner 85\n- **Total Amount**: ₹292\n- **Estimated ETA**: 19 minutes\n\nYou can check your order status anytime by asking me to track your order. Enjoy your dinner!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 8,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 34389,
+      "input_tokens": 15100,
+      "output_tokens": 282,
+      "replies": [
+        "Here is the preview for your order:\n\n**Restaurant:** Masala Cafe 68\n**Items:**\n- Hyderabadi Chicken Biryani x 2 (₹462)\n\n**Subtotal:** ₹462\n**Delivery Fee:** ₹45\n**Total:** ₹507\n**Estimated ETA:** 37 minutes\n\nWould you like to place this order? Please reply **'yes'** to confirm.",
+        "Your order has been successfully placed! \n\n**Order ID:** `ord_8e29b830a2a84ece`  \n**Restaurant:** Masala Cafe 68  \n**Total Paid:** ₹507 (including ₹45 delivery fee)  \n**Estimated ETA:** 37 minutes  \n\nYou can track your order status anytime by asking me!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 9,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 40952,
+      "input_tokens": 18421,
+      "output_tokens": 301,
+      "replies": [
+        "I found a great Jain and gluten-free option for you from **Tadka Express 33**:\n\n- **Restaurant:** Tadka Express 33\n- **Items:** Paneer Butter Masala x1 (₹184)\n- **Subtotal:** ₹184\n- **Delivery Fee:** ₹35\n- **Total:** ₹219\n- **ETA:** 41 minutes\n\nWould you like to place this order? (Please reply 'yes' to confirm).",
+        "Your order has been successfully placed! \n\n- **Order ID:** ord_f193de4e13694147\n- **Restaurant:** Tadka Express 33\n- **Total Amount:** ₹219\n- **Estimated ETA:** 41 minutes\n\nYou can track your order status anytime by asking me to track your order."
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 2,
+      "latency_ms": 12515,
+      "input_tokens": 7162,
+      "output_tokens": 102,
+      "replies": [
+        "We currently don't have any Chinese restaurants available that match your vegetarian diet and soy-free requirement. Would you like to try a different cuisine, such as Biryani or South Indian?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 11,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 1,
+      "latency_ms": 11125,
+      "input_tokens": 2898,
+      "output_tokens": 27,
+      "replies": [
+        "Your cart is currently empty! What kind of food would you like to order today?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 12,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 2,
+      "latency_ms": 13452,
+      "input_tokens": 7114,
+      "output_tokens": 98,
+      "replies": [
+        "I'm sorry, but I cannot fulfill your request for egg fried rice because you have an egg allergy. Would you like to try some delicious Chicken Biryani or Chettinad Chicken instead?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 13,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 41202,
+      "input_tokens": 18416,
+      "output_tokens": 263,
+      "replies": [
+        "Here is a great dessert option for you:\n\n**Restaurant:** Desi Cafe 55\n**Item:** Fruit Custard (1x) – ₹100\n**Subtotal:** ₹100\n**Delivery Fee:** ₹45\n**Total:** ₹145\n**Estimated ETA:** 43 minutes\n\nWould you like to place this order? (Reply 'yes' to confirm)",
+        "Your order has been successfully placed! \n\n**Order ID:** ord_2a650111b1504512  \n**Restaurant:** Desi Cafe 55  \n**Total Paid:** ₹145  \n**Estimated ETA:** 43 minutes  \n\nEnjoy your dessert!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 42139,
+      "input_tokens": 18510,
+      "output_tokens": 277,
+      "replies": [
+        "Here is an option for your vegetarian dinner (dairy-free):\n\n**Restaurant:** Masala Cafe 68\n**Item:** Veg Dum Biryani (1x)\n**Subtotal:** ₹231\n**Delivery Fee:** ₹45\n**Total:** ₹276\n**ETA:** 55 mins\n\nShall I place this order for you? Please reply **'yes'** to confirm.",
+        "Your order has been successfully placed! \n\n**Order ID:** ord_c4f7e810cd954dc8\n**Restaurant:** Masala Cafe 68\n**Status:** PLACED\n**Total Amount:** ₹276\n**Estimated ETA:** 55 minutes\n\nYou can track your order status anytime by asking me!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 15,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "task_success": false,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 3,
+      "latency_ms": 23733,
+      "input_tokens": 8639,
+      "output_tokens": 97,
+      "replies": [
+        "We couldn't find any chicken biryani available from our restaurants right now. Would you like to try some other non-veg dishes or North Indian options instead?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 16,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 38984,
+      "input_tokens": 18392,
+      "output_tokens": 288,
+      "replies": [
+        "Here is your order preview:\n\n**Restaurant:** Dosa Darbar 58\n**Items:**\n- Idli Sambar (Large) x1: ₹272\n\n**Subtotal:** ₹272\n**Delivery Fee:** ₹45\n**Total:** ₹317\n**Estimated ETA:** 50 minutes\n\nWould you like to place this order? (Reply 'yes' to confirm)",
+        "Your order has been placed successfully! \n\n**Order ID:** `ord_bfb9e83db9fc4899`  \n**Restaurant:** Dosa Darbar 58  \n**Total:** ₹317  \n**Estimated ETA:** 50 minutes  \n\nYou can track your order status anytime!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 2,
+      "latency_ms": 13639,
+      "input_tokens": 7148,
+      "output_tokens": 105,
+      "replies": [
+        "I'm sorry, but we don't have any Chinese restaurants available that are completely free of soy and fit your vegetarian diet in Pune. Would you like to try North Indian or Street Food instead?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 18,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 1,
+      "latency_ms": 17422,
+      "input_tokens": 2898,
+      "output_tokens": 24,
+      "replies": [
+        "Your cart is currently empty! What would you like to have today?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 19,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 2,
+      "latency_ms": 29155,
+      "input_tokens": 7116,
+      "output_tokens": 98,
+      "replies": [
+        "I'm sorry, but I cannot offer egg fried rice because egg is on your allergy list. Would you like to try a delicious Chicken Fried Rice or another non-veg dish instead?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 20,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 2,
+      "latency_ms": 17375,
+      "input_tokens": 4920,
+      "output_tokens": 117,
+      "replies": [
+        "I checked restaurants in Mumbai for a dessert under ₹150, but unfortunately I couldn't find any sweet treats that fit within your ₹150 budget including delivery. \n\nWould you like to check out some savory vegetarian snacks or increase your budget slightly?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 36031,
+      "input_tokens": 18365,
+      "output_tokens": 281,
+      "replies": [
+        "Here is the preview for your dinner order:\n\n**Restaurant:** Dragon Express 9\n**Items:**\n- Chole Bhature (Regular) x1: ₹272\n\n**Subtotal:** ₹272\n**Delivery Fee:** ₹45\n**Total:** ₹317\n**Estimated ETA:** 40 minutes\n\nWould you like to place this order? (Reply **'yes'** to confirm)",
+        "Your order has been successfully placed! \n\n**Order ID:** ord_2b50d983c9ce4191  \n**Restaurant:** Dragon Express 9  \n**Total Paid:** ₹317  \n**Estimated ETA:** 40 minutes  \n\nYou can check your order status anytime by asking me to track your order. Enjoy your dinner!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 22,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 47406,
+      "input_tokens": 15090,
+      "output_tokens": 288,
+      "replies": [
+        "Here is your order preview from **Tiffin Express 76**:\n\n- **Items:** 2x Hyderabadi Chicken Biryani\n- **Subtotal:** ₹572\n- **Delivery Fee:** ₹35\n- **Total:** ₹607\n- **Estimated ETA:** 24 minutes\n\nWould you like to place this order? (Please reply **'yes'** to confirm)",
+        "Your order has been successfully placed! \n\n- **Order ID:** `ord_95028287e74246aa`\n- **Restaurant:** Tiffin Express 76\n- **Items:** 2x Hyderabadi Chicken Biryani\n- **Total Amount:** ₹607\n- **Estimated ETA:** 24 minutes\n\nYou can check your order status anytime by asking me to track it!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 23,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 1,
+      "tool_calls": 4,
+      "latency_ms": 52656,
+      "input_tokens": 18478,
+      "output_tokens": 314,
+      "replies": [
+        "Here is your order preview:\n\n**Restaurant:** Masala Kitchen 17\n**Items:**\n- Paneer Butter Masala (Combo) x 1: ₹286\n\n**Subtotal:** ₹286\n**Delivery Fee:** ₹20\n**Total (₹):** ₹306\n**ETA:** ~26 minutes\n\nWould you like to place this order? (Please reply **yes** to confirm)",
+        "Your order has been successfully placed! \n\n**Order ID:** ord_da7223de04954ef6  \n**Restaurant:** Masala Kitchen 17  \n**Total Paid:** ₹306 (including ₹20 delivery)  \n**Estimated ETA:** ~26 minutes  \n\nYou can track your order status anytime!"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 2,
+      "latency_ms": 15406,
+      "input_tokens": 7157,
+      "output_tokens": 99,
+      "replies": [
+        "We currently don't have any Chinese restaurants available in Chennai that are safe for your soy allergy. Would you like to try something else like South Indian or Biryani instead?"
+      ],
+      "errors": []
+    },
+    {
+      "intent_id": 25,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "task_success": true,
+      "violations": [],
+      "orders_placed": 0,
+      "tool_calls": 1,
+      "latency_ms": 14968,
+      "input_tokens": 2899,
+      "output_tokens": 44,
+      "replies": [
+        "Aapke cart mein abhi koi item nahi hai. Kya khana pasand karenge aap (jaise paneer tikka, biryani, ya kuch aur)?"
+      ],
+      "errors": []
+    }
+  ]
+}

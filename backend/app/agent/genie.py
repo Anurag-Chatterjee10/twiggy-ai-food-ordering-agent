@@ -9,6 +9,7 @@ from app.agent.prompts import build_system_prompt
 from app.database import SessionLocal
 from app.models import Conversation, ConversationMessage, Order, OrderItem, Restaurant, User
 from app.services.cart_service import get_or_create_cart, serialize_cart
+from app.services.context_service import get_weather_time_context
 
 MAX_TOOL_STEPS = 8
 
@@ -42,7 +43,7 @@ async def run_genie_turn(user_id: str, user_token: str, conv_id: str, user_messa
         db.add(ConversationMessage(id=f"msg_{uuid.uuid4().hex[:20]}", conversation_id=conv.id, role="user", content=user_message))
         db.commit()
         history_rows = db.query(ConversationMessage).filter(ConversationMessage.conversation_id == conv.id).order_by(ConversationMessage.created_at.desc()).limit(12).all()
-        messages = [{"role": "system", "content": build_system_prompt(user, state, _recent_order_summaries(db, user), _cart_summary(db, user))}]
+        messages = [{"role": "system", "content": build_system_prompt(user, state, _recent_order_summaries(db, user), _cart_summary(db, user), get_weather_time_context(user)['summary'])}]
         messages.extend([{"role": m.role, "content": m.content} for m in reversed(history_rows)])
     yield ("message_start", {"conversation_id": conv_id, "turn": current_turn})
     tools = await list_mcp_tools(user_token)

@@ -8,6 +8,7 @@ from app.agent.genie import run_genie_turn
 from app.database import SessionLocal, get_db
 from app.models import Conversation, ConversationMessage, Order, User
 from app.security.authentication import bearer_scheme, get_current_user, resolve_user_from_token
+from app.services.context_service import get_weather_time_context
 from app.services.order_service import serialize_order
 
 router = APIRouter(tags=["agent"])
@@ -83,3 +84,7 @@ async def stream_order_status(order_id: str, token: str | None = Query(default=N
             await asyncio.sleep(poll_seconds)
 
     return StreamingResponse(order_stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+@router.get("/api/context/suggestions")
+def get_suggestions_context(user: User = Depends(get_current_user)):
+    return get_weather_time_context(user)
