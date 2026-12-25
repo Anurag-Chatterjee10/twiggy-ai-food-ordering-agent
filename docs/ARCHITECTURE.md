@@ -46,3 +46,16 @@ stateDiagram-v2
 - **Distance & Travel:** Haversine distance d (km) between user and restaurant coordinates; travel_min = max(3, ceil((d / 20.0) * 60)).
 - **ETA:** max(prep_time_minutes) + travel_min (parallel kitchen prep).
 - **Simulator:** elapsed_min = ((now - placed_at) / 60) * SIM_SPEED, advancing `PLACED -> ACCEPTED (0.5m) -> PREPARING (1.5m) -> OUT_FOR_DELIVERY (4.0m) -> DELIVERED (7.0m)` on demand and persisting each transition to `order_events`.
+
+## 6. Data Model (12 PostgreSQL Tables)
+- **Auth & Users:** `users` (diet, allergens JSONB, default_budget, city/coordinates) and `auth_tokens` (SHA-256 hashed bearer tokens with expiry/revocation).
+- **Catalog:** `restaurants` (city, cuisine, rating, coordinates, `opening_hours` JSONB, `is_open`) and `dishes` (price, `veg_type`, `jain_friendly`, spice 0-5, normalized allergens JSONB, `allergen_data_verified`, prep time).
+- **Cart & Checkout:** `carts` (one active single-restaurant cart per user), `cart_items`, and `order_confirmations` (single-use 5-minute token bound to a SHA-256 `cart_fingerprint`).
+- **Orders & Tracking:** `orders`, `order_items`, and `order_events` (persisted lifecycle history).
+- **Agent Memory:** `conversations` (`state_json` for conversational budget/allergens/approval state) and `conversation_messages` (turns and tool traces).
+
+## 7. Architectural Trade-offs
+- **Deterministic Python Guardrails vs. Prompt-Only Rules:** Enforcing diet, allergen, budget, open-hours, and confirmation gates in Python guarantees 0 safety violations even under prompt injection, trading minor flexibility for strict correctness.
+- **Single Shared Service Layer vs. Separate MCP Service:** Serving REST, `/mcp`, and the Genie agent from one codebase prevents guardrail drift across entry points while keeping free-tier deployment simple.
+- **Stateless HTTP `/mcp` vs. In-Memory Sessions:** Resolving bearer tokens per request avoids session loss on cloud restarts at the cost of a lightweight indexed DB lookup.
+- **On-Demand Order Simulator vs. Background Queue:** Computing lifecycle progress from elapsed time removes the need for a separate Redis/Celery worker while still logging every transition to `order_events`.
